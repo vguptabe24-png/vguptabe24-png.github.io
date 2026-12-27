@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
 const shapes={
- file:'M14 2H5v20h14V7z M14 2v6h5 M8 12h8 M8 16h6',
+
  code:'M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18',
  mail:'M2 4h20v16H2z M2 5l10 8L22 5',
  menu:'M2 6h20M2 12h20M2 18h20',
@@ -18,27 +18,23 @@ const github='https://github.com/vguptabe24-png'
 const links={GitHub:github,LinkedIn:'https://www.linkedin.com/in/vyom-gupta-07387b363/',LeetCode:'https://leetcode.com/u/Vyom_guptaa/'}
 all('.social').forEach(el=>el.innerHTML=Object.entries(links).map(([n,url])=>'<a href="'+url+'" aria-label="'+n+'" title="'+n+'" target="_blank" rel="noopener">'+icon(n)+'</a>').join(''))
 const projects=[
-{title:'HealthBot AI',color:'#61edc0',glyph:'heart',type:'Generative AI',date:'Nov 2026',desc:'A public health chatbot that cites WHO and CDC sources across 15 diseases.',tags:['Python','FastAPI','ChromaDB'],url:'https://github.com/vguptabe24-png/HealthBot-AI',
+{title:'HealthBot AI',color:'#46ead3',glyph:'heart',type:'Generative AI',date:'Nov 2026',desc:'A public health chatbot that cites WHO and CDC sources across 15 diseases.',tags:['Python','FastAPI','ChromaDB'],url:'https://github.com/vguptabe24-png/HealthBot-AI',
 parts:[['When to answer','I indexed 217 passages with S-PubMedBERT embeddings. Each question retrieves four candidate passages. If none is relevant enough, the app declines to answer without calling a language model.'],['Handling emergencies','A three-tier rules engine checks emergency queries before retrieval. It can display helpline information even when the model API is unavailable.'],['What testing caught','I fixed an ingestion bug that skipped roughly 45% of the source data. The project passed all 22 steps across four system tests.']]},
-{title:'WebKiosk',color:'#88baff',glyph:'college',type:'Backend engineering',date:'Aug 2026',desc:'A campus portal for tracking attendance, exam marks, notices and timetables.',tags:['Java','JSP','MySQL'],url:github+'/WebKiosk-Academic-Management-System',
+{title:'WebKiosk',color:'#89aaff',glyph:'college',type:'Backend engineering',date:'Aug 2026',desc:'A campus portal for tracking attendance, exam marks, notices and timetables.',tags:['Java','JSP','MySQL'],url:github+'/WebKiosk-Academic-Management-System',
 parts:[['Two views of campus life','Administrators register students, record marks, update attendance and post notices. Students see their own results, subject attendance percentages and a weekly timetable.'],['From request to dashboard','I connected nine Java servlets to seven JSP pages on Apache Tomcat. An authentication filter checks login sessions, and the servlets check roles before processing restricted requests.'],['Keeping records consistent','The six-table MySQL schema links marks and attendance to students through foreign keys. JDBC prepared statements handle reads and writes.']]},
-{title:'Customer Churn',color:'#ffb875',glyph:'chart',type:'Machine learning',date:'Feb 2026',desc:'A telecom churn model that identifies customers at risk of leaving and the factors behind predictions.',tags:['Python','scikit-learn','pandas'],url:github,
+{title:'Customer Churn',color:'#c2a0ff',glyph:'chart',type:'Machine learning',date:'Feb 2026',desc:'A random forest model that predicts telecom churn with a ROC-AUC of 0.857.',tags:['Python','scikit-learn','pandas'],url:github,
 parts:[['Comparing models','I prepared telecom customer records, handled outliers and engineered features. I compared logistic regression, a decision tree and a random forest.'],['Model performance','I tuned the random forest with GridSearchCV. It achieved 81.2% accuracy and a ROC-AUC of 0.857.'],['Interpreting the predictions','Contract type and customer tenure ranked highest in feature importance. These offer a starting point for investigating retention across customer groups.']]}
 ]
 function cover(p,i){
-let lines=''
-for(let j=0;j<6;j++){
-const path=i===0?'M-5 100H48l12 -10 15 18 18 -56 18 85 14 -37h130l15 -15 12 20 20 -50 12 76 13 -31H425':i===1?'M0 160L210 27l210 133M0 185L210 52l210 133':'M0 147l46 -35 35 8 54 -44 85 26 70 -36 29 18 50 -52 60 14'
-lines+='<path d="'+path+'" transform="translate(0 '+j*(i===1?9:5)+')" opacity="'+(.55/(j+1))+'"/>'
-}
-return '<div class="cover" aria-hidden="true"><svg viewBox="0 0 420 200" fill="none" stroke="currentColor">'+lines+'</svg><div class="glyph">'+icon(p.glyph)+'</div></div>'
+ const art=['health','campus','churn'][i]
+ return '<div class="cover" aria-hidden="true"><img src="'+art+'.svg?v=4" alt=""><span>'+p.type+'</span></div>'
 }
 const tags=p=>'<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'
-$('#cards').innerHTML=projects.map((p,i)=>'<article class="card" style="--accent:'+p.color+';--tint:'+p.color+'38">'+cover(p,i)+'<div class="body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+tags(p)+'<button class="open" aria-label="View '+p.title+' project">View project <i aria-hidden="true">+</i></button></div></article>').join('')
+$('#cards').innerHTML=projects.map((p,i)=>'<article class="card" style="--accent:'+p.color+';--tint:'+p.color+'38">'+cover(p,i)+'<div class="body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+tags(p)+'<button class="open" aria-label="View '+p.title+' project">Project details <i aria-hidden="true">+</i></button></div></article>').join('')
 const dialog=$('dialog')
 all('.open').forEach((btn,i)=>btn.onclick=()=>{
  const p=projects[i]
- $('#detail').innerHTML='<small>'+p.type+' · '+p.date+'</small><h2 id="projectName">'+p.title+'</h2><p>'+p.desc+'</p>'+tags(p)+p.parts.map(([h,s])=>'<h3>'+h+'</h3><p>'+s+'</p>').join('')+'<a class="btn" target="_blank" rel="noopener" href="'+p.url+'"><i>'+icon('GitHub')+'</i>'+(p.url===github?'My GitHub profile':'View repository')+'</a>'
+ $('#detail').innerHTML='<small>'+p.type+' — '+p.date+'</small><h2 id="projectName">'+p.title+'</h2><p>'+p.desc+'</p>'+tags(p)+p.parts.map(([h,s])=>'<h3>'+h+'</h3><p>'+s+'</p>').join('')+'<a class="btn" target="_blank" rel="noopener" href="'+p.url+'"><i>'+icon('GitHub')+'</i>'+(p.url===github?'My GitHub profile':'View repository')+'</a>'
  dialog.showModal();dialog.scrollTop=0
 })
 $('.close').onclick=()=>dialog.close()
@@ -60,77 +56,17 @@ $('#copy').onclick=async function(){
  setTimeout(()=>this.textContent='Copy email',2000)
 }
 
-// A tubular trefoil, projected into the hero canvas. Sort strips back to front.
-const canvas=$('canvas'),ctx=canvas.getContext('2d'),play=$('#play')
-const tau=2*Math.PI,N=236,M=36,{sin,cos}=Math
-function knot(t){return [sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-1.24*sin(3*t)]}
-function normalize(v){let length=Math.hypot(...v);return v.map(x=>x/length)}
-const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
-const rings=Array.from({length:N},(_,i)=>{
- const t=tau*i/N,center=knot(t),prev=knot(t-.001),tangent=normalize(knot(t+.001).map((x,k)=>x-prev[k]))
- const a=normalize(cross(tangent,[0,0,1])),b=cross(tangent,a)
- return Array.from({length:M},(_,j)=>{
-  const v=tau*j/M+t*2,normal=a.map((x,k)=>x*cos(v)+b[k]*sin(v))
-  return [...center.map((x,k)=>x+.76*normal[k]),...normal]
- })
+
+const filters=all('.filters button')
+filters.forEach((b,k)=>b.onclick=()=>{
+ filters.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ all('.card').forEach((card,i)=>card.hidden=k!==0&&(k===1?i===1:i!==1))
 })
-let yaw=.32,pitch=-.25,roll=-.28,drag=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
-function draw(){
- const w=canvas.width,h=canvas.height,scale=Math.min(w/8.2,h/8.18)
- const sy=sin(yaw),cy=cos(yaw),sx=sin(pitch),cx=cos(pitch),sr=sin(roll),cr=cos(roll)
- function rotate(x,y,z){
-  const a=x*cy+z*sy,b=z*cy-x*sy,c=y*cx-b*sx
-  return [a*cr-c*sr,c*cr+a*sr,b*cx+y*sx]
+const art=$('.art img')
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+ $('.hero').onpointermove=e=>{
+ const b=$('.hero').getBoundingClientRect()
+ art.style.transform='translate('+((e.clientX-b.left)/b.width-.5)*16+'px,'+((e.clientY-b.top)/b.height-.5)*12+'px)'
  }
- let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
- const points=rings.map(r=>r.map(([x,y,z,u,v,n])=>{
-  const [a,b,c]=rotate(x,y,z),[d,e,f]=rotate(u,v,n)
-  left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,b);bottom=Math.max(bottom,b)
-  return [a,b,c,d,e,f]
- }))
- const order=points.map((r,i)=>[i,r.reduce((s,p)=>s+p[2],0)/M]).sort((a,b)=>a[1]-b[1])
- ctx.clearRect(0,0,w,h)
- ctx.save()
- ctx.translate(w/2-scale*(left+right)/2,h*.485-scale*(top+bottom)/2)
- ctx.scale(scale,scale)
- ctx.lineJoin='round'
- const line=1/Math.max(43,scale/devicePixelRatio)
- for(const [i,z] of order){
-  let row=points[i],next=points[(i+1)%N]
-  for(let j=0;j<M;j++){
-   const k=(j+1)%M,p=row[j],q=row[k],r=next[k],s=next[j]
-   if(p[5]+q[5]+r[5]+s[5]<-.24)continue
-   let light=Math.max(.06,Math.min(1,.46+.145*z-.22*p[3]-.33*p[4]+.22*(1-p[5])))
-   const color='rgb('+Math.floor(65+147*light)+','+Math.floor(110+145*light)+','+Math.floor(26+103*light)+')'
-   ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.lineTo(s[0],s[1]);ctx.closePath()
-   ctx.fillStyle='rgb('+Math.floor(8+26*light)+','+Math.floor(15+44*light)+',12)'
-   ctx.fill()
-   ctx.strokeStyle=color;ctx.globalAlpha=.28+light*.32;ctx.lineWidth=line*.52;ctx.stroke()
-   ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])
-   ctx.globalAlpha=.52+.48*light;ctx.lineWidth=line*(.75+light*.55);ctx.stroke();ctx.globalAlpha=1
-  }
- }
- ctx.restore()
+ $('.hero').onpointerleave=()=>art.style.transform=''
 }
-function resize(){let density=Math.min(2,devicePixelRatio);canvas.width=Math.round(canvas.clientWidth*density);canvas.height=Math.round(canvas.clientHeight*density);draw()}
-new ResizeObserver(resize).observe(canvas)
-function updatePlay(){play.innerHTML=icon(playing?'pause':'play');play.setAttribute('aria-label',playing?'Pause animation':'Play animation')}
-play.onclick=()=>{playing=!playing;updatePlay()}
-updatePlay()
-canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
-canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch-=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()}
-canvas.onlostpointercapture=canvas.onpointercancel=()=>drag=null
-let last=0,phase=0,visible=true
-new IntersectionObserver(entries=>visible=entries[0].isIntersecting).observe(canvas)
-function tick(time){
- if(time-last>42){
-  if(visible&&playing&&!drag){
-   let dt=Math.min(time-last,90)*.001
-   const old=phase;phase+=dt*.42
-   yaw+=.31*(sin(phase)-sin(old));pitch+=.21*(cos(phase)-cos(old));roll+=.075*dt;draw()
-  }
-  last=time
- }
- requestAnimationFrame(tick)
-}
-resize();requestAnimationFrame(tick)
